@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram注目アカウント 30ジャンル厳選リスト</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #e91e8c;
+    --orange: #f97316;
+    --purple: #9333ea;
+    --grad: linear-gradient(135deg, #9333ea 0%, #e91e8c 50%, #f97316 100%);
+    --grad2: linear-gradient(135deg, #e91e8c 0%, #f97316 100%);
+    --card: #ffffff;
+    --border: rgba(0,0,0,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans JP', sans-serif; background: #1a0a2e; color: #fff; min-height: 100vh; }
+
+  .hero {
+    background: var(--grad);
+    padding: 56px 24px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 999px;
+    padding: 6px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: clamp(28px, 8vw, 56px);
+    font-weight: 900;
+    line-height: 1.15;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .hero h1 span { display: block; font-size: clamp(14px, 3.5vw, 20px); font-weight: 700; opacity: 0.9; margin-bottom: 8px; }
+  .hero-meta { margin-top: 18px; font-size: 13px; opacity: 0.8; font-weight: 700; position: relative; }
+  .hero-num {
+    display: inline-flex; align-items: baseline; gap: 4px;
+    margin-top: 20px; background: rgba(0,0,0,0.25); border-radius: 16px;
+    padding: 10px 28px; font-size: 32px; font-weight: 900; position: relative;
+  }
+  .hero-num small { font-size: 16px; font-weight: 700; opacity: 0.85; }
+
+  .search-wrap {
+    padding: 16px; background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px);
+  }
+  .search-wrap input {
+    width: 100%; background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 12px;
+    padding: 12px 16px; color: #fff; font-size: 15px;
+    font-family: 'Noto Sans JP', sans-serif; outline: none; transition: border-color 0.2s;
+  }
+  .search-wrap input::placeholder { color: #999; }
+  .search-wrap input:focus { border-color: var(--pink); }
+
+  .nav {
+    display: flex; gap: 8px; padding: 14px 16px;
+    overflow-x: auto; scrollbar-width: none; background: rgba(255,255,255,0.04);
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0; background: #f0f0f0;
+    border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.85);
+    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; font-family: 'Noto Sans JP', sans-serif; white-space: nowrap;
+  }
+  .nav-btn:hover { background: var(--grad2); border-color: transparent; color: #fff; }
+
+  .content { max-width: 680px; margin: 0 auto; padding: 20px 16px 64px; display: flex; flex-direction: column; gap: 24px; }
+
+  .genre-section {
+    background: var(--card); border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 20px; overflow: hidden; animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  .genre-header {
+    background: var(--grad); padding: 16px 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .genre-num {
+    width: 40px; height: 40px; background: rgba(255,255,255,0.22);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .genre-label { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 18px; font-weight: 900; }
+
+  .accounts { padding: 8px 0; }
+
+  a.account-row {
+    display: flex; align-items: center;
+    padding: 13px 20px; border-bottom: 1px solid rgba(0,0,0,0.06);
+    text-decoration: none; transition: background 0.15s; gap: 12px;
+  }
+  a.account-row:last-child { border-bottom: none; }
+  a.account-row:hover { background: #faf5ff; }
+
+  .account-info { flex: 1; min-width: 0; }
+  .account-name { font-size: 13px; font-weight: 700; color: #111; line-height: 1.45; }
+  .account-id { font-size: 11px; color: #888; margin-top: 2px; }
+
+  .account-followers {
+    font-size: 12px; font-weight: 700; color: #f97316; white-space: nowrap;
+    background: rgba(249,115,22,0.15); border: 1px solid rgba(249,115,22,0.3);
+    padding: 4px 9px; border-radius: 999px; flex-shrink: 0;
+  }
+  .account-followers.big { color: #e91e8c; background: rgba(233,30,140,0.15); border-color: rgba(233,30,140,0.3); }
+  .account-followers.none { color: #bbb; background: #f5f5f5; border-color: #ddd; font-weight: 400; }
+
+  .link-badge {
+    font-size: 10px; font-weight: 700; flex-shrink: 0;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(0,0,0,0.12);
+    padding: 3px 8px; border-radius: 6px; color: #555;
+    transition: all 0.15s;
+  }
+  .link-badge.confirmed { background: rgba(99,232,128,0.15); border-color: rgba(99,232,128,0.4); color: #63e880; }
+  a.account-row:hover .link-badge { background: var(--grad2); border-color: transparent; color: #fff; }
+
+  .no-results { text-align: center; padding: 60px 20px; color: rgba(255,255,255,0.3); font-size: 15px; display: none; }
+
+  .legend {
+    max-width: 680px; margin: 0 auto;
+    display: flex; gap: 16px; padding: 12px 16px 4px; flex-wrap: wrap; align-items: center;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: rgba(255,255,255,0.5); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .legend-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+  .legend-badge.c { background: rgba(99,232,128,0.15); border: 1px solid rgba(99,232,128,0.4); color: #63e880; }
+  .legend-badge.s { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); }
+
+  .footer { text-align: center; padding: 24px 16px 48px; color: rgba(255,255,255,0.3); font-size: 12px; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">📱 SnsClub ワークショップ資料</div>
+  <h1>
+    <span>Instagram 注目アカウント</span>
+    30ジャンル<br>厳選リスト
+  </h1>
+  <div class="hero-meta">タップしてInstagramへジャンプ 🔗</div>
+  <div class="hero-num">30<small>ジャンル</small> / 87<small>アカウント</small></div>
+</div>
+
+<div class="search-wrap">
+  <input type="text" id="searchInput" placeholder="🔍 ジャンル・アカウント名で検索..." oninput="filterSections()">
+</div>
+
+<div class="nav" id="navBar"></div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#e91e8c"></div>30万超</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div>〜30万</div>
+  <div class="legend-item"><span class="legend-badge c">直リン</span> ID確認済・直接ページへ</div>
+  <div class="legend-item"><span class="legend-badge s">検索</span> 検索結果へ</div>
+</div>
+
+<div class="content" id="content"></div>
+<div class="no-results" id="noResults">該当するアカウントが見つかりませんでした</div>
+
+<div class="footer">
+  SnsClub ワークショップ資料 | Instagram注目アカウント30選<br>
+  「直リン」はプロフィールへ直接、「検索」はInstagram検索結果へ移動します
+</div>
+
+<script>
+const data = [
+  { num: 1, emoji: "📸", label: "写真撮影", accounts: [
+    { name: "RKPhoto9 / Ryota Udagawa", id: "@r.k.photo_9", followers: "22.3万", url: "https://www.instagram.com/r.k.photo_9/", confirmed: true },
+    { name: "ざぶ｜iPhoneカメラの教科書", id: null, followers: "17.6万", url: "https://www.instagram.com/explore/search/keyword/?q=ざぶ+iPhoneカメラ", confirmed: false },
+    { name: "アオトラ", id: "@ao_travel_diary", followers: "9.3万", url: "https://www.instagram.com/ao_travel_diary/", confirmed: true },
+  ]},
+  { num: 2, emoji: "✨", label: "ストーリー加工", accounts: [
+    { name: "miku›垢抜けインスタデザイン", id: "@miku_instastory", followers: "23.2万", url: "https://www.instagram.com/miku_instastory/", confirmed: true },
+    { name: "Emily›ストーリーデザイン×雑誌風", id: null, followers: "10.7万", url: "https://www.instagram.com/explore/search/keyword/?q=Emily+ストーリーデザイン+雑誌風", confirmed: false },
+    { name: "イチりこ｜センス0でも大人シンプル×ストーリー加工", id: null, followers: "3.1万", url: "https://www.instagram.com/explore/search/keyword/?q=イチりこ+ストーリー加工", confirmed: false },
+  ]},
+  { num: 3, emoji: "📊", label: "Excel", accounts: [
+    { name: "りょう｜事務職のExcel講座", id: "@ryo_excel_", followers: "17.7万", url: "https://www.instagram.com/ryo_excel_/", confirmed: true },
+    { name: "りえなのExcel｜初心者OK！実務で使えるエクセル時短", id: "@riena.excel", followers: "22.1万", url: "https://www.instagram.com/riena.excel/", confirmed: true },
+    { name: "ゆのん｜エクセルで働き方改革", id: null, followers: "9.0万", url: "https://www.instagram.com/explore/search/keyword/?q=ゆのん+エクセル+働き方改革", confirmed: false },
+  ]},
+  { num: 4, emoji: "🍳", label: "時短レシピ", accounts: [
+    { name: "ぽっけ夫婦›家族が喜ぶ10分ごはん", id: "@pokkefufu_recipe", followers: "21.9万", url: "https://www.instagram.com/pokkefufu_recipe/", confirmed: true },
+    { name: "まみ(mami)｜ラクうまレシピ", id: "@mtmtharb", followers: "111万", url: "https://www.instagram.com/mtmtharb/", confirmed: true },
+    { name: "はな【アイデアごはん研究家】", id: null, followers: "52.4万", url: "https://www.instagram.com/explore/search/keyword/?q=はな+アイデアごはん+研究家", confirmed: false },
+  ]},
+  { num: 5, emoji: "🍚", label: "炊飯器", accounts: [
+    { name: "のっち/炊飯器で料理をラクにする人", id: "@notch_nanouma_recipe", followers: "8.3万", url: "https://www.instagram.com/notch_nanouma_recipe/", confirmed: true },
+    { name: "やみー›子ども爆食い炊飯器レシピ", id: null, followers: "8.8万", url: "https://www.instagram.com/explore/search/keyword/?q=やみー+炊飯器+レシピ", confirmed: false },
+    { name: "炊飯器夫婦｜ラクうまご飯", id: null, followers: "20.1万", url: "https://www.instagram.com/explore/search/keyword/?q=炊飯器夫婦+ラクうまご飯", confirmed: false },
+  ]},
+  { num: 6, emoji: "💰", label: "節約レシピ", accounts: [
+    { name: "みずき｜結婚1年目の節約レシピ", id: "@uchi___gohan", followers: "29.3万", url: "https://www.instagram.com/uchi___gohan/", confirmed: true },
+    { name: "みぃ飯/もやしで月1万円節約レシピ", id: null, followers: "10.1万", url: "https://www.instagram.com/explore/search/keyword/?q=みぃ飯+もやし+節約レシピ", confirmed: false },
+    { name: "うさまる/子ども4人ママ/節約・かさましのプロ", id: null, followers: "19.8万", url: "https://www.instagram.com/explore/search/keyword/?q=うさまる+節約+かさまし", confirmed: false },
+  ]},
+  { num: 7, emoji: "🧫", label: "発酵麹レシピ", accounts: [
+    { name: "のんすけ＊発酵料理研究家｜おいしいくらし", id: "@nonsuke__", followers: "20.0万", url: "https://www.instagram.com/nonsuke__/", confirmed: true },
+    { name: "あやか｜発酵×旬野菜", id: "@ayaka.i_03", followers: "20.4万", url: "https://www.instagram.com/ayaka.i_03/", confirmed: true },
+    { name: "発酵食大学【公式】｜腸活レシピ", id: null, followers: "20.0万", url: "https://www.instagram.com/explore/search/keyword/?q=発酵食大学+腸活レシピ", confirmed: false },
+  ]},
+  { num: 8, emoji: "🥢", label: "せいろレシピ", accounts: [
+    { name: "ikura（丹羽直美）", id: null, followers: "25.6万", url: "https://www.instagram.com/explore/search/keyword/?q=ikura+丹羽直美+せいろ", confirmed: false },
+    { name: "しろ｜油なし調理で-7kg楽やせごはん", id: null, followers: "2.4万", url: "https://www.instagram.com/explore/search/keyword/?q=しろ+油なし+楽やせごはん", confirmed: false },
+    { name: "フミ›せいろで叶える健康美人｜蒸しレシピ", id: null, followers: "7.2万", url: "https://www.instagram.com/explore/search/keyword/?q=フミ+せいろ+健康美人+蒸しレシピ", confirmed: false },
+  ]},
+  { num: 9, emoji: "♻️", label: "リメイクレシピ", accounts: [
+    { name: "バタ子/食べて笑って夢みるシンママ", id: null, followers: "17.6万", url: "https://www.instagram.com/explore/search/keyword/?q=バタ子+シンママ+レシピ", confirmed: false },
+    { name: "どんこ🍜年間180食うどん生活ママ", id: null, followers: "0.2万", url: "https://www.instagram.com/explore/search/keyword/?q=どんこ+うどん+ママ", confirmed: false },
+    { name: "ふじ夫婦›食パンアレンジ", id: null, followers: null, url: "https://www.instagram.com/explore/search/keyword/?q=ふじ夫婦+食パンアレンジ", confirmed: false },
+  ]},
+  { num: 10, emoji: "🥗", label: "副菜", accounts: [
+    { name: "フミ›せいろで叶える健康美人｜蒸しレシピ", id: null, followers: "7.2万", url: "https://www.instagram.com/explore/search/keyword/?q=フミ+せいろ+健康美人", confirmed: false },
+    { name: "aka｜また作りたくなるとっておきの副菜", id: null, followers: "11.4万", url: "https://www.instagram.com/explore/search/keyword/?q=aka+副菜+レシピ", confirmed: false },
+    { name: "えちゃこい｜あともう一品の簡単レシピ", id: null, followers: "2.7万", url: "https://www.instagram.com/explore/search/keyword/?q=えちゃこい+簡単レシピ", confirmed: false },
+  ]},
+  { num: 11, emoji: "🥗", label: "痩せレシピ", accounts: [
+    { name: "ゆみ›-20kg痩せたヘルシーレシピ", id: null, followers: "3.1万", url: "https://www.instagram.com/explore/search/keyword/?q=ゆみ+ヘルシーレシピ+痩せ", confirmed: false },
+    { name: "げん｜罪悪感0スイーツ", id: null, followers: "15.3万", url: "https://www.instagram.com/explore/search/keyword/?q=げん+罪悪感0+スイーツ", confirmed: false },
+    { name: "うちこ｜運動なし2ヶ月で6キロ痩せたダイエットレシピ", id: null, followers: "7.0万", url: "https://www.instagram.com/explore/search/keyword/?q=うちこ+ダイエットレシピ+痩せ", confirmed: false },
+  ]},
+  { num: 12, emoji: "⛩️", label: "神社", accounts: [
+    { name: "なつなり｜神社オタク夫婦の暮らしと神社旅", id: "@nari_futurist", followers: "15.6万", url: "https://www.instagram.com/nari_futurist/", confirmed: true },
+    { name: "ゆうすけ｜神社巡りが好き過ぎる人", id: null, followers: "1.1万", url: "https://www.instagram.com/explore/search/keyword/?q=ゆうすけ+神社巡り", confirmed: false },
+    { name: "ひろ｜パワースポット神社", id: null, followers: null, url: "https://www.instagram.com/explore/search/keyword/?q=ひろ+パワースポット+神社", confirmed: false },
+  ]},
+  { num: 13, emoji: "🍜", label: "男性一人ご飯", accounts: [
+    { name: "のすけぼっち飯", id: "@nosuke_bocchi", followers: "22.3万", url: "https://www.instagram.com/nosuke_bocchi/", confirmed: true },
+    { name: "ゆうせい【大阪・東京グルメ】", id: null, followers: "10.7万", url: "https://www.instagram.com/explore/search/keyword/?q=ゆうせい+大阪+東京+グルメ", confirmed: false },
+    { name: "すっぴー(毎日チートday)", id: null, followers: "3.1万", url: "https://www.instagram.com/explore/search/keyword/?q=すっぴー+チートday", confirmed: false },
+  ]},
+  { num: 14, emoji: "🗼", label: "東京スポット巡り", accounts: [
+    { name: "東京＆日本各地おでかけ情報｜オズレポーターズ", id: null, followers: "4.8万", url: "https://www.instagram.com/explore/search/keyword/?q=オズレポーターズ+おでかけ", confirmed: false },
+    { name: "りゅう〜東京大人デート〜", id: null, followers: "15.0万", url: "https://www.instagram.com/explore/search/keyword/?q=りゅう+東京+大人デート", confirmed: false },
+    { name: "みや｜デート旅プランナー", id: null, followers: null, url: "https://www.instagram.com/explore/search/keyword/?q=みや+デート旅+プランナー", confirmed: false },
+  ]},
+  { num: 15, emoji: "🍣", label: "お得グルメ", accounts: [
+    { name: "ばっしー／東京お得グルメ", id: "@bassy_gurume", followers: "37.3万", url: "https://www.instagram.com/bassy_gurume/", confirmed: true },
+    { name: "都内お得グルメ@東京グルメ", id: null, followers: "8.5万", url: "https://www.instagram.com/explore/search/keyword/?q=都内お得グルメ+東京", confirmed: false },
+    { name: "気ままに東京グルメ｜毎日更新お得メシ", id: null, followers: "24.0万", url: "https://www.instagram.com/explore/search/keyword/?q=気ままに東京グルメ+お得メシ", confirmed: false },
+  ]},
+  { num: 16, emoji: "👆", label: "ツボ押し", accounts: [
+    { name: "ほの｜痩せたい夫に教えたツボ", id: null, followers: "15.0万", url: "https://www.instagram.com/explore/search/keyword/?q=ほの+ツボ+ダイエット", confirmed: false },
+    { name: "はなもも🍑ツボ押しがダイエットの近道", id: null, followers: "13.7万", url: "https://www.instagram.com/explore/search/keyword/?q=はなもも+ツボ押し+ダイエット", confirmed: false },
+    { name: "はるさん🌸おうちツボ押しの専門家", id: null, followers: "3.4万", url: "https://www.instagram.com/explore/search/keyword/?q=はるさん+ツボ押し+専門家", confirmed: false },
+  ]},
+  { num: 17, emoji: "🏋️", label: "宅トレ", accounts: [
+    { name: "こめ｜宅トレで－13kg", id: null, followers: "7.4万", url: "https://www.instagram.com/explore/search/keyword/?q=こめ+宅トレ+ダイエット", confirmed: false },
+    { name: "まりも🎵1日1分ゆる宅トレダイエット", id: null, followers: "5.3万", url: "https://www.instagram.com/explore/search/keyword/?q=まりも+宅トレ+ダイエット", confirmed: false },
+    { name: "YOU【産後ダイエット－15kgの宅トレ】", id: null, followers: "10.0万", url: "https://www.instagram.com/explore/search/keyword/?q=YOU+産後ダイエット+宅トレ", confirmed: false },
+  ]},
+  { num: 18, emoji: "💰", label: "節約・資産運用", accounts: [
+    { name: "ゆい｜1分でわかる！ズル賢いお金の増やし方", id: null, followers: "6.1万", url: "https://www.instagram.com/explore/search/keyword/?q=ゆい+お金の増やし方+節約", confirmed: false },
+    { name: "まる子›知らないと損するお金の話", id: null, followers: "4.9万", url: "https://www.instagram.com/explore/search/keyword/?q=まる子+お金の話+節約", confirmed: false },
+    { name: "ひなまる｜知らないと損するお金の話", id: null, followers: null, url: "https://www.instagram.com/explore/search/keyword/?q=ひなまる+お金の話", confirmed: false },
+  ]},
+  { num: 19, emoji: "📒", label: "家計簿", accounts: [
+    { name: "葵›共働き／30代／小学生子育て中", id: null, followers: "5.5万", url: "https://www.instagram.com/explore/search/keyword/?q=葵+共働き+家計簿", confirmed: false },
+    { name: "rui｜iPad家計簿でゆるっと家計管理", id: null, followers: "4.3万", url: "https://www.instagram.com/explore/search/keyword/?q=rui+iPad+家計簿", confirmed: false },
+    { name: "ふうら iPad家計簿で楽しく家計管理", id: null, followers: "2.9万", url: "https://www.instagram.com/explore/search/keyword/?q=ふうら+iPad+家計管理", confirmed: false },
+  ]},
+  { num: 20, emoji: "📈", label: "投資・貯金", accounts: [
+    { name: "りりな｜家計管理と投資で最強のママになる", id: "@kakemane", followers: "29.1万", url: "https://www.instagram.com/kakemane/", confirmed: true },
+    { name: "りさ｜1分で学べる投資とお金の話　3000万貯めたOL", id: null, followers: "6.1万", url: "https://www.instagram.com/explore/search/keyword/?q=りさ+投資+3000万+OL", confirmed: false },
+    { name: "たーくん『一生モノの投資スキルを学ぶ』", id: null, followers: "6.8万", url: "https://www.instagram.com/explore/search/keyword/?q=たーくん+投資スキル", confirmed: false },
+  ]},
+  { num: 21, emoji: "🧹", label: "掃除", accounts: [
+    { name: "いすか›ズボラ母の汚部屋片付け日記", id: null, followers: "7.7万", url: "https://www.instagram.com/explore/search/keyword/?q=いすか+ズボラ+汚部屋+片付け", confirmed: false },
+    { name: "あきっち｜ズボラママの汚部屋片付け奮闘記", id: null, followers: "1.7万", url: "https://www.instagram.com/explore/search/keyword/?q=あきっち+汚部屋+片付け", confirmed: false },
+    { name: "たな｜実は、汚部屋隠してました", id: null, followers: null, url: "https://www.instagram.com/explore/search/keyword/?q=たな+汚部屋+隠してました", confirmed: false },
+  ]},
+  { num: 22, emoji: "📦", label: "整理収納", accounts: [
+    { name: "えり／収納＊時短家事＊便利item", id: null, followers: "11.1万", url: "https://www.instagram.com/explore/search/keyword/?q=えり+収納+時短家事", confirmed: false },
+    { name: "ちゃちゃ｜ズボラにはズボラの生きる道がある", id: null, followers: "1.6万", url: "https://www.instagram.com/explore/search/keyword/?q=ちゃちゃ+ズボラ+収納", confirmed: false },
+    { name: "maiko｜収納｜便利アイテム｜掃除", id: null, followers: null, url: "https://www.instagram.com/explore/search/keyword/?q=maiko+収納+便利アイテム+掃除", confirmed: false },
+  ]},
+  { num: 23, emoji: "🏠", label: "家づくり", accounts: [
+    { name: "イッチャン›30代ママの楽する暮らし術", id: null, followers: "1.5万", url: "https://www.instagram.com/explore/search/keyword/?q=イッチャン+暮らし術+家づくり", confirmed: false },
+    { name: "あこ›暮らしが整う家づくり", id: null, followers: "16.9万", url: "https://www.instagram.com/explore/search/keyword/?q=あこ+暮らし+家づくり", confirmed: false },
+    { name: "RASHIKU 家づくり", id: null, followers: "7.8万", url: "https://www.instagram.com/explore/search/keyword/?q=RASHIKU+家づくり", confirmed: false },
+  ]},
+  { num: 24, emoji: "🛠️", label: "100均DIY", accounts: [
+    { name: "airi｜100均DIY×便利グッズ", id: null, followers: "10.8万", url: "https://www.instagram.com/explore/search/keyword/?q=airi+100均+DIY+便利グッズ", confirmed: false },
+    { name: "なつこ▷賃貸暮らし×100均DIY×子育て", id: "@ntk_ie", followers: "31.6万", url: "https://www.instagram.com/ntk_ie/", confirmed: true },
+    { name: "nari｜100均で作る女。と初めてのプチDIY", id: null, followers: null, url: "https://www.instagram.com/explore/search/keyword/?q=nari+100均+DIY", confirmed: false },
+  ]},
+  { num: 25, emoji: "💅", label: "アラサー垢抜け", accounts: [
+    { name: "みらのん🌷ママの韓国垢抜け", id: null, followers: "1.1万", url: "https://www.instagram.com/explore/search/keyword/?q=みらのん+韓国+垢抜け", confirmed: false },
+    { name: "ユウネ｜元芋女からの垢抜け発信", id: null, followers: "14.1万", url: "https://www.instagram.com/explore/search/keyword/?q=ユウネ+垢抜け", confirmed: false },
+    { name: "nap", id: null, followers: "18.6万", url: "https://www.instagram.com/explore/search/keyword/?q=nap+垢抜け+インスタ", confirmed: false },
+  ]},
+  { num: 26, emoji: "🌙", label: "キャバ嬢の日常", accounts: [
+    { name: "ひかり｜アラサー夜職の日常", id: null, followers: "1.6万", url: "https://www.instagram.com/explore/search/keyword/?q=ひかり+アラサー+夜職+日常", confirmed: false },
+    { name: "ねも｜OL×ラウンジ嬢の日常", id: null, followers: "0.5万", url: "https://www.instagram.com/explore/search/keyword/?q=ねも+OL+ラウンジ嬢+日常", confirmed: false },
+  ]},
+  { num: 27, emoji: "💄", label: "韓国メイク", accounts: [
+    { name: "ひかる｜韓国コスメ＆成分マニア", id: "@hikaru_0177", followers: "28.4万", url: "https://www.instagram.com/hikaru_0177/", confirmed: true },
+    { name: "えむ＠43歳 韓国コスメ愛好家／韓国美活旅行テク", id: null, followers: "3.7万", url: "https://www.instagram.com/explore/search/keyword/?q=えむ+韓国コスメ+美活旅行", confirmed: false },
+    { name: "みゆ›プチプラ韓国コスメ大好き", id: null, followers: null, url: "https://www.instagram.com/explore/search/keyword/?q=みゆ+プチプラ+韓国コスメ", confirmed: false },
+  ]},
+  { num: 28, emoji: "💑", label: "垢抜け彼女作り", accounts: [
+    { name: "れん｜自分磨きで素敵な彼女をゲットした男", id: null, followers: "0.6万", url: "https://www.instagram.com/explore/search/keyword/?q=れん+自分磨き+彼女", confirmed: false },
+    { name: "カイリ｜初彼女に2回会っただけで振られた男", id: null, followers: "0.5万", url: "https://www.instagram.com/explore/search/keyword/?q=カイリ+彼女+成長", confirmed: false },
+  ]},
+];
+
+function followerClass(f) {
+  if (!f) return 'none';
+  return parseFloat(f) >= 30 ? 'big' : '';
+}
+
+function renderAll(filter = '') {
+  const content = document.getElementById('content');
+  const noResults = document.getElementById('noResults');
+  const q = filter.toLowerCase();
+  content.innerHTML = '';
+  let found = 0;
+
+  data.forEach((genre, i) => {
+    const matchGenre = genre.label.toLowerCase().includes(q) || genre.emoji.includes(q);
+    const matchedAccounts = genre.accounts.filter(a =>
+      a.name.toLowerCase().includes(q) || (a.id && a.id.toLowerCase().includes(q)) || matchGenre
+    );
+    if (matchedAccounts.length === 0) return;
+    found++;
+
+    const section = document.createElement('div');
+    section.className = 'genre-section';
+    section.id = `genre-${genre.num}`;
+    section.style.animationDelay = `${Math.min(i * 0.04, 0.3)}s`;
+
+    const rows = matchedAccounts.map(a => `
+      <a class="account-row" href="${a.url}" target="_blank" rel="noopener noreferrer">
+        <div class="account-info">
+          <div class="account-name">${a.name}</div>
+          ${a.id ? `<div class="account-id">${a.id}</div>` : ''}
+        </div>
+        <div class="account-followers ${followerClass(a.followers)}">${a.followers || '—'}</div>
+        <div class="link-badge ${a.confirmed ? 'confirmed' : ''}">${a.confirmed ? '直リン' : '検索'}</div>
+      </a>
+    `).join('');
+
+    section.innerHTML = `
+      <div class="genre-header">
+        <div class="genre-num">${genre.emoji}</div>
+        <div class="genre-label">${genre.num}. ${genre.label}</div>
+      </div>
+      <div class="accounts">${rows}</div>
+    `;
+    content.appendChild(section);
+  });
+
+  noResults.style.display = found === 0 ? 'block' : 'none';
+}
+
+function buildNav() {
+  const nav = document.getElementById('navBar');
+  data.forEach(g => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn';
+    btn.textContent = `${g.emoji} ${g.label}`;
+    btn.onclick = () => document.getElementById(`genre-${g.num}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    nav.appendChild(btn);
+  });
+}
+
+function filterSections() {
+  renderAll(document.getElementById('searchInput').value);
+}
+
+buildNav();
+renderAll();
+</script>
+</body>
+</html>
